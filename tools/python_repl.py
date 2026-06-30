@@ -1,13 +1,3 @@
-"""
-tools/python_repl.py
---------------------
-A lightweight Python REPL tool built with CrewAI's @tool decorator.
-Runs code in-process — no Docker, no API key, no extra packages required.
-
-⚠️  Security note: executes arbitrary Python in the current process.
-    Only use with goals/code you trust.
-"""
-
 import sys
 import io
 import traceback
@@ -41,7 +31,7 @@ def python_repl(code: str) -> str:
 
     local_vars: dict = {}
     try:
-        exec(code, local_vars)  # noqa: S102
+        exec(code, local_vars)
     except Exception:
         sys.stdout = old_stdout
         sys.stderr = old_stderr

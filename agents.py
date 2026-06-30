@@ -16,13 +16,6 @@ _llm = ChatOllama(model="llama3.1", temperature=0.3)
 
 
 def create_gatherer() -> Agent:
-    """
-    Information Specialist — collects all data needed to accomplish the goal.
-
-    Has the broadest toolset: web search, web scraping, local file/PDF/CSV/JSON
-    reading, and directory scanning.  It does NOT process or transform data —
-    it only gathers raw material for the Processor.
-    """
     return Agent(
         role="Information Specialist",
         goal=(
