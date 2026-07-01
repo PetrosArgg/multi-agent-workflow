@@ -1,12 +1,3 @@
-"""
-agents.py
----------
-Defines the three general-purpose CrewAI agents.
-
-Each agent is a factory function so they can be re-created for every run.
-All agents use the local Ollama llama3.1 model — no cloud API keys required.
-"""
-
 from langchain_ollama import ChatOllama
 from crewai import Agent
 
@@ -40,13 +31,6 @@ def create_gatherer() -> Agent:
 
 
 def create_processor() -> Agent:
-    """
-    Analyst & Coder — processes and transforms the gathered data.
-
-    Can execute Python code (sandboxed via Docker), read files, and write
-    intermediate artefacts.  It turns raw information into structured insights,
-    computed results, or executable scripts.
-    """
     return Agent(
         role="Analyst & Coder",
         goal=(
