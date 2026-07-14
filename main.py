@@ -1,6 +1,10 @@
 import sys
 import os
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from crewai import Crew, Process
 from agents import create_gatherer, create_processor, create_executor
 from tasks import create_tasks
@@ -32,7 +36,7 @@ def main() -> None:
         tasks=tasks,
         process=Process.sequential,
         verbose=True,
-        memory=True,
+        memory=False,
     )
 
     result = crew.kickoff()
