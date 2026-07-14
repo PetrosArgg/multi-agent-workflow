@@ -9,18 +9,14 @@ from crewai_tools import (
     DirectoryReadTool,
     DirectorySearchTool,
 )
-from langchain_community.tools import DuckDuckGoSearchRun
+from tools.search_tool import duckduckgo_search
 from tools.python_repl import python_repl
 
 gatherer_tools = [
-    DuckDuckGoSearchRun(),
+    duckduckgo_search,
     ScrapeWebsiteTool(),
     FileReadTool(),
-    PDFSearchTool(), 
-    CSVSearchTool(),
-    JSONSearchTool(),
     DirectoryReadTool(),
-    DirectorySearchTool(),      
 ]
 
 processor_tools = [

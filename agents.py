@@ -1,9 +1,8 @@
-from langchain_ollama import ChatOllama
 from crewai import Agent
 
 from tools import gatherer_tools, processor_tools, executor_tools
 
-_llm = ChatOllama(model="llama3.1", temperature=0.3)
+_llm = "ollama/llama3.1"
 
 
 def create_gatherer() -> Agent:
@@ -24,7 +23,7 @@ def create_gatherer() -> Agent:
         ),
         tools=gatherer_tools,
         llm=_llm,
-        memory=True,
+        memory=False,
         verbose=True,
         allow_delegation=False,
     )
@@ -48,7 +47,7 @@ def create_processor() -> Agent:
         ),
         tools=processor_tools,
         llm=_llm,
-        memory=True,
+        memory=False,
         verbose=True,
         allow_delegation=False,
     )
@@ -79,7 +78,7 @@ def create_executor() -> Agent:
         ),
         tools=executor_tools,
         llm=_llm,
-        memory=True,
+        memory=False,
         verbose=True,
         allow_delegation=False,
     )
